@@ -1,0 +1,19 @@
+# ── LangGraph core ────────────────────────────────────────────────────────────
+langgraph>=0.2.0
+# langgraph-checkpoint-sqlite  # optional: enable sqlite backend
+
+# ── LangChain AWS ─────────────────────────────────────────────────────────────
+langchain-aws>=0.2.0
+langchain-core>=0.3.0
+
+# ── AWS SDK (shared with aiops/) ──────────────────────────────────────────────
+boto3>=1.34.0
+
+# ── Production checkpointer (optional — install for DynamoDB backend) ─────────
+# langgraph-checkpoint-aws
+
+# ── AgentCore runtime (optional — install when deploying to AgentCore) ────────
+# bedrock-agentcore
+
+# ── Test dependencies ─────────────────────────────────────────────────────────
+pytest>=8.0.0
