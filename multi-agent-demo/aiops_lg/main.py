@@ -107,12 +107,13 @@ def stream_investigation(
     graph = build_graph_auto()
     config = {"configurable": {"thread_id": investigation_id}}
 
-    for node_name, state_delta in graph.stream(
+    for update in graph.stream(
         _initial_state(alarm, investigation_id, max_tasks),
         config=config,
         stream_mode="updates",
     ):
-        yield {"node": node_name, "state_delta": state_delta}
+        for node_name, state_delta in update.items():
+            yield {"node": node_name, "state_delta": state_delta}
 
 
 # ── Local CLI ──────────────────────────────────────────────────────────────────

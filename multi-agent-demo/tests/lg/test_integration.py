@@ -98,9 +98,9 @@ def test_full_investigation_reaches_complete():
 
     with (
         patch("aiops_lg.nodes.brain.llm") as mock_brain_llm,
-        patch("aiops_lg.nodes.executor.llm") as mock_exec_llm,
+        patch("aiops_lg.nodes.executor._get_llm", return_value=MagicMock()),
         patch("aiops_lg.nodes.executor.create_gateway_mcp_client", return_value=_make_fake_mcp_client()),
-        patch("langgraph.prebuilt.create_react_agent") as mock_react,
+        patch("aiops_lg.nodes.executor.create_react_agent") as mock_react,
     ):
         # plan_node call → evaluate_node call
         mock_brain_llm.invoke.side_effect = [
@@ -159,9 +159,9 @@ def test_investigation_respects_max_tasks():
 
     with (
         patch("aiops_lg.nodes.brain.llm") as mock_brain_llm,
-        patch("aiops_lg.nodes.executor.llm"),
+        patch("aiops_lg.nodes.executor._get_llm", return_value=MagicMock()),
         patch("aiops_lg.nodes.executor.create_gateway_mcp_client", return_value=_make_fake_mcp_client()),
-        patch("langgraph.prebuilt.create_react_agent") as mock_react,
+        patch("aiops_lg.nodes.executor.create_react_agent") as mock_react,
     ):
         # plan once, then evaluate once (no more tasks to execute)
         mock_brain_llm.invoke.side_effect = [
@@ -200,9 +200,9 @@ def test_stream_investigation_yields_node_events():
 
     with (
         patch("aiops_lg.nodes.brain.llm") as mock_brain_llm,
-        patch("aiops_lg.nodes.executor.llm"),
+        patch("aiops_lg.nodes.executor._get_llm", return_value=MagicMock()),
         patch("aiops_lg.nodes.executor.create_gateway_mcp_client", return_value=_make_fake_mcp_client()),
-        patch("langgraph.prebuilt.create_react_agent") as mock_react,
+        patch("aiops_lg.nodes.executor.create_react_agent") as mock_react,
         patch.dict(os.environ, {"CHECKPOINT_BACKEND": "none"}),
     ):
         mock_brain_llm.invoke.side_effect = [
